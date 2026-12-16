@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Феликс Ханик</title>
+  <meta name="description" content="Пишу на Python и Go: скрипты для Excel и Google Таблиц, парсеры, телеграм-боты, лендинги. Санкт-Петербург, работаю удалённо.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://k1rasimeone48.github.io/">
+  <meta property="og:title" content="Феликс Ханик">
+  <meta property="og:description" content="Пишу на Python и Go: скрипты для таблиц, парсеры, телеграм-боты, лендинги.">
+  <meta property="og:image" content="https://k1rasimeone48.github.io/og.png">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Феликс Ханик</h1>
+    <nav>
+      <a href="#proekty">Проекты</a>
+      <a href="#primery">Примеры</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="lead">Пишу на Python и Go. Учусь на первом курсе ИТМО, живу в Петербурге, заказы беру удалённо.</p>
+
+    <p>За что берусь:</p>
+    <ul>
+      <li>скрипты для Excel, CSV и Google Таблиц: свести несколько файлов в один, заполнить таблицу из накладных, почистить базу;</li>
+      <li>парсеры: собрать с сайта товары, цены или контакты в Excel или Google Таблицу;</li>
+      <li>телеграм-боты с меню, кнопками и приёмом заявок;</li>
+      <li>заявки с сайта сразу в Google Таблицу или в Telegram;</li>
+      <li>лендинги на HTML и CSS;</li>
+      <li>подключить нейросеть (DeepSeek, YandexGPT, GigaChat), чтобы она разбирала заявки или тексты;</li>
+      <li>разобраться, почему скрипт не запускается, и починить.</li>
+    </ul>
+
+    <p>Напишите в <a href="https://t.me/ilililililliilillilil">Telegram</a>, что нужно сделать, и пришлите пример файла или ссылку на сайт. Скажу, получится ли и сколько это будет стоить.</p>
+
+    <h2 id="proekty">Проекты</h2>
+
+    <h3>Персональные иллюстрации для книг <span>заказ, 2026</span></h3>
+    <p>Заказчик делает книги, в которых картинки рисуются под конкретного человека. Я перевёл генерацию на FLUX.2 и занимался серверной частью. GPU-сервер арендованный и стоит денег каждый час, поэтому я сделал прокси, который будит его под заказ и выключает, когда работы нет. Ещё сделал панель, из которой заказчик запускает генерацию, и перенёс всё к другому хостинг-провайдеру.</p>
+    <p>Самый интересный баг: 28% готовых картинок не доходили до пользователей. На медленном интернете соединение рвалось, пока шла долгая генерация. Добавил keepalive в прокси, и потери прекратились.</p>
+    <p class="stack">Python, FLUX.2, Linux, арендованный GPU</p>
+
+    <h3>Парсер фриланс-бирж <span>2026, втроём с друзьями</span></h3>
+    <p>Круглосуточно собирает новые заказы с бирж и из Telegram-каналов, всего 14 источников. DeepSeek отсеивает неподходящие и пишет черновик отклика, а бот присылает заказ в наш чат с кнопками «Беру» и «Пропустить». Работает на компьютере одного из нас и сам обновляется с GitHub, если тесты прошли.</p>
+    <p class="stack">Python, SQLite, aiogram 3, pytest, GitHub Actions</p>
+
+    <h3>Бот и видеоуроки для онлайн-школы <span>2026</span></h3>
+    <p>Телеграм-бот для учителей: конспекты, теория, домашние задания. И программа, которая делает из записи урока видеоурок: распознаёт речь, вырезает паузы и оговорки, собирает конспект. Ещё частично делал сайт школы.</p>
+
+    <h3>Egg Catcher <span>игра на Go</span></h3>
+    <p>Волк ловит яйца, как в «Ну, погоди!» на старой «Электронике». Потом я прикрутил сервер с базой данных, чтобы у игроков с разных устройств была общая таблица рекордов, а под конец добавил босса, летающую тарелку. <a href="https://github.com/k1rasimeone48/egg-catcher">Код на GitHub</a>.</p>
+
+    <h2 id="primery">Примеры</h2>
+    <p>Заказов, которые можно показать, пока мало, поэтому я сделал учебные примеры. Данные в них выдуманные, но файлы специально кривые, как в жизни: реквизиты над таблицей, артикулы в разном регистре, числа текстом. Картинки открываются целиком по клику.</p>
+
+    <h3>Сверка трёх Excel-файлов</h3>
+    <div class="pair">
+      <figure>
+        <a href="img/sverka-vhod.webp"><img src="img/sverka-vhod-800.webp" width="800" height="533" alt="Три исходных файла в LibreOffice Calc: инвойс, приёмка и акт о расхождениях"></a>
+        <figcaption>Три исходных файла</figcaption>
+      </figure>
+      <figure>
+        <a href="img/sverka-rezultat.webp"><img src="img/sverka-rezultat-800.webp" width="800" height="533" alt="Итоговая таблица сверки с подсвеченными расхождениями и лист с проблемами"></a>
+        <figcaption>Что получилось</figcaption>
+      </figure>
+    </div>
+    <p>Инвойс поставщика, приёмка со склада и акт о расхождениях. Скрипт сводит их по артикулу, считает разницу в количестве и сумме, подсвечивает расхождения и на отдельном листе объясняет словами, что не сошлось.</p>
+
+    <div class="works">
+      <div>
+        <a href="img/tablica-rezultat.webp"><img src="img/tablica-rezultat-800.webp" width="800" height="533" alt="Таблица поступлений, заполненная данными из накладных" loading="lazy"></a>
+        <h3>Таблица из папки накладных</h3>
+        <p>Накладные оформлены кто во что горазд. Скрипт достаёт из них «заявлено» и «принято» и вписывает в общую таблицу по артикулу, не трогая формулы. Всё спорное выносит на отдельный лист. <a href="img/tablica-vhod.webp">Исходные файлы</a></p>
+      </div>
+      <div>
+        <a href="img/email-rezultat.webp"><img src="img/email-rezultat-800.webp" width="800" height="533" alt="База e-mail, разложенная по листам: годные, дубли, некорректные, временные" loading="lazy"></a>
+        <h3>Чистка базы e-mail</h3>
+        <p>Выгрузка подписчиков с дублями, пробелами, mailto: и двумя адресами в одной ячейке. Скрипт раскладывает адреса по листам и для каждого пишет причину. Писем никому не шлёт. <a href="img/email-vhod.webp">Исходная выгрузка</a></p>
+      </div>
+      <div>
+        <a href="img/parser-rezultat.webp"><img src="img/parser-rezultat-800.webp" width="800" height="533" alt="CSV с каталогом книг, открытый в таблице, и вывод парсера в терминале" loading="lazy"></a>
+        <h3>Парсер каталога</h3>
+        <p>Собирает в CSV каталог books.toscrape.com, это сайт специально для тренировки парсинга: название, цену, наличие, рейтинг, описание. Делает паузы между запросами, а если сбор прервался, продолжает с того же места. <a href="img/parser-zapusk.webp">Запуск в терминале</a></p>
+      </div>
+      <div>
+        <a href="img/bot-kod.webp"><img src="img/bot-kod-800.webp" width="800" height="533" alt="Файл с текстами бота в редакторе и прогон автотестов в терминале" loading="lazy"></a>
+        <h3>Бот для заявок</h3>
+        <p>Спрашивает имя, телефон, что нужно и когда удобно позвонить. Заявку сразу присылает владельцу и дописывает в таблицу. Тексты бота лежат в одном файле, поменять их можно без программиста.</p>
+      </div>
+    </div>
+
+    <h3>Лендинги</h3>
+    <p>Пять сайтов для выдуманных кафе и салонов, на HTML и CSS без конструкторов. Под каждым ссылка на то, как он выглядит на телефоне.</p>
+    <div class="sites">
+      <div>
+        <a href="img/landing-1.webp"><img src="img/landing-1-800.webp" width="800" height="533" alt="Лендинг кофейни «Медный ковш»" loading="lazy"></a>
+        <p>Кофейня<br><a href="img/landing-1-telefon.webp">на телефоне</a></p>
+      </div>
+      <div>
+        <a href="img/landing-4.webp"><img src="img/landing-4-800.webp" width="800" height="533" alt="Лендинг автосервиса «Третья передача»" loading="lazy"></a>
+        <p>Автосервис<br><a href="img/landing-4-telefon.webp">на телефоне</a></p>
+      </div>
+      <div>
+        <a href="img/landing-3.webp"><img src="img/landing-3-800.webp" width="800" height="533" alt="Лендинг репетитора по математике «Дробь»" loading="lazy"></a>
+        <p>Репетитор<br><a href="img/landing-3-telefon.webp">на телефоне</a></p>
+      </div>
+      <div>
+        <a href="img/landing-2.webp"><img src="img/landing-2-800.webp" width="800" height="533" alt="Лендинг барбершопа «Ровный край»" loading="lazy"></a>
+        <p>Барбершоп<br><a href="img/landing-2-telefon.webp">на телефоне</a></p>
+      </div>
+      <div>
+        <a href="img/landing-5.webp"><img src="img/landing-5-800.webp" width="800" height="533" alt="Лендинг студии йоги «Ровное дыхание»" loading="lazy"></a>
+        <p>Студия йоги<br><a href="img/landing-5-telefon.webp">на телефоне</a></p>
+      </div>
+    </div>
+
+    <h2 id="obo-mne">Учёба и работа</h2>
+    <p>В школе учился в физмат-классе с уклоном в информатику, там были C, C++ и HTML. Ещё занимался в CGSG, это курс компьютерной графики на C++ для школьников. Больше всего там запомнилась трассировка лучей, а в 2024 году мы командой сделали игру на C++.</p>
+    <p>С марта 2024 по октябрь 2026 работал стажёром-ассистентом в NL group: SQL-запросы к базам клиентов и заказов, выгрузки, Excel, CRM.</p>
+    <p>Сейчас учусь в ИТМО на биоинженерии, поэтому ищу проектную работу или подработку, а не полный день.</p>
+
+    <h2 id="kontakty">Контакты</h2>
+    <p>
+      Проще всего написать в Telegram: <a href="https://t.me/ilililililliilillilil">@ilililililliilillilil</a><br>
+      Код: <a href="https://github.com/k1rasimeone48">github.com/k1rasimeone48</a><br>
+      Резюме: <a href="rezume.pdf">rezume.pdf</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>Обновлено в декабре 2026</p>
+  </footer>
+</body>
+</html>
